@@ -1,4 +1,5 @@
 import getpass
+import sys
 
 import requests
 
@@ -57,7 +58,14 @@ def main():
     # For more information on how to generate a token please see https://community.canvaslms.com/docs/DOC-10806-4214724194
     token = getpass.getpass('Input the token (this can be generated in the settings tab in the canvas profile; input is hidden): ').strip()
 
-    for student in fetch_students(course_id, token):
+    try:
+        students = fetch_students(course_id, token)
+    except requests.HTTPError as err:
+        status = err.response.status_code if err.response is not None else "unknown"
+        print("Canvas request failed (HTTP " + str(status) + "). Check that the token and course id are valid.")
+        sys.exit(1)
+
+    for student in students:
         email = make_email(student.get('sortable_name', ''))
         if email:
             print(email)
