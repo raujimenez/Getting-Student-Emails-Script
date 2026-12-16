@@ -9,6 +9,7 @@ This only give the approximate emails of the students. If they have numbers in t
 
 ## Pre-requisites
 - Have python installed. You can install it on [https://www.python.org/](https://www.python.org/). Just make sure you download python 3.xx or later.
+- Install the `requests` library: `pip install requests` (or `pip3 install requests`).
 
 
 # Getting Started
@@ -41,6 +42,8 @@ Since the python script does not save your token in a cookie like a browser does
 6. Copy the token and paste it into the prompt when requested.
 
 ## Notes
+The Canvas `/users` endpoint returns both active and invited students, so the list may include students who have not accepted their invitation yet.
+
 I created this in windows so I can only gurantee that it functions in windows. If you have a Mac or a Linux machine you can shoot me an email or go on a google expedetion. 
 
 **IMPORTANT**
